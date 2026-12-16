@@ -1,0 +1,391 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Design tokens. */
+.register {
+  color-scheme: light;
+
+  --background: #f5f4f2;
+  --surface: #ffffff;
+  --subtle: #efedea;
+  --line: #e3dfda;
+  --text: #1b1917;
+  --muted: #6f6862;
+
+  --primary: #c81e25;
+  --primary-strong: #a5161c;
+  --primary-soft: #fdecec;
+  --on-primary: #ffffff;
+
+  --success: #0f7050;
+  --success-soft: #e6f4ee;
+  --warning: #8a5300;
+  --warning-soft: #fdf3e2;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+
+  /* Translucent header fill — the page scrolls under it behind a blur. */
+  --header: rgb(255 255 255 / 0.78);
+  --scrim: rgb(28 25 23 / 0.45);
+
+  --el-card: 0 1px 2px rgb(28 25 23 / 0.05), 0 1px 3px rgb(28 25 23 / 0.04);
+  --el-raised: 0 2px 6px rgb(28 25 23 / 0.07), 0 8px 24px rgb(28 25 23 / 0.08);
+  --el-pop: 0 16px 40px rgb(28 25 23 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  .register:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --background: #131110;
+    --surface: #1c1a19;
+    --subtle: #262322;
+    --line: #333029;
+    --text: #ece8e4;
+    --muted: #a09892;
+
+    --primary: #e0484f;
+    --primary-strong: #ec5f66;
+    --primary-soft: #2c1618;
+    --on-primary: #ffffff;
+
+    --success: #3fbf90;
+    --success-soft: #102b22;
+    --warning: #e0a44a;
+    --warning-soft: #2b2110;
+    --danger: #f0716a;
+    --danger-soft: #2e1614;
+
+    --header: rgb(28 26 25 / 0.78);
+    --scrim: rgb(0 0 0 / 0.6);
+
+    --el-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+    --el-raised: 0 2px 6px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.4);
+    --el-pop: 0 16px 40px rgb(0 0 0 / 0.55);
+  }
+}
+
+.register[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #131110;
+  --surface: #1c1a19;
+  --subtle: #262322;
+  --line: #333029;
+  --text: #ece8e4;
+  --muted: #a09892;
+
+  --primary: #e0484f;
+  --primary-strong: #ec5f66;
+  --primary-soft: #2c1618;
+  --on-primary: #ffffff;
+
+  --success: #3fbf90;
+  --success-soft: #102b22;
+  --warning: #e0a44a;
+  --warning-soft: #2b2110;
+  --danger: #f0716a;
+  --danger-soft: #2e1614;
+
+  --header: rgb(28 26 25 / 0.78);
+  --scrim: rgb(0 0 0 / 0.6);
+
+  --el-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  --el-raised: 0 2px 6px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.4);
+  --el-pop: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+
+/* Expose the tokens as Tailwind utilities (bg-surface, text-muted, …).
+   `inline` keeps the var() reference in the generated CSS, so the dark
+   overrides above apply without regenerating any utility. */
+@theme inline {
+  --color-bg: var(--background);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-header: var(--header);
+  --color-scrim: var(--scrim);
+
+  --shadow-card: var(--el-card);
+  --shadow-raised: var(--el-raised);
+  --shadow-pop: var(--el-pop);
+}
+
+@layer base {
+  .register {
+    background: var(--background);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .register :where(h1, h2, p, ul) { margin: 0; }
+  .register :where(ul) { padding: 0; list-style: none; }
+  .register :where(button, input, select, dialog, [popover]) {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+  }
+  .register :where(svg) { display: block; flex-shrink: 0; }
+  .register :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--el-card);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem; /* 16px — anything smaller makes iOS zoom on focus */
+  font-weight: 400;
+  color: var(--text);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 100ms ease,
+    opacity 140ms ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-strong);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+
+  &:hover:not(:disabled) {
+    background: var(--subtle);
+  }
+}
+
+@utility pos-alert {
+  border-radius: 0.75rem;
+  border: 1px solid;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.35rem;
+}
+
+@utility alert-danger {
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@utility alert-success {
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+@utility alert-warning {
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.register {
+  height: 100dvh;
+  min-height: 26rem;
+}
+
+.checkout-bar {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.cart-table :is(th, td) {
+  padding: 0.6rem 0.75rem;
+}
+
+.cart-table th {
+  height: 2.75rem;
+  white-space: nowrap;
+}
+
+.cart-table td {
+  vertical-align: middle;
+}
+
+.cart-table td:nth-child(3) {
+  min-width: 9rem;
+}
+
+.cart-table td:nth-child(n + 5) {
+  white-space: nowrap;
+}
+
+.quantity-key {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.quantity-key:hover:not(:disabled) {
+  background: var(--subtle);
+}
+
+.quantity-key:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.quantity :is(button, input):focus-visible {
+  outline-offset: -3px;
+}
+
+.operator-trigger {
+  anchor-name: --operator-trigger;
+}
+
+.operator-menu {
+  inset: 4.25rem 1rem auto auto;
+  top: anchor(--operator-trigger bottom);
+  right: anchor(--operator-trigger right);
+  margin-top: 0.4rem;
+  width: min(14rem, calc(100vw - 2rem));
+  color: var(--text);
+  box-shadow: var(--el-pop);
+}
+
+.pos-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 34rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  color: var(--text);
+  box-shadow: var(--el-pop);
+}
+
+.pos-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.mobile-price-unit {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .cart-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cart-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "index name remove"
+      "index barcode remove"
+      "quantity price sum";
+    align-items: center;
+    gap: 0.15rem 0.45rem;
+    padding: 0.75rem;
+  }
+
+  .cart-table tbody td {
+    padding: 0;
+  }
+
+  .cart-table td:first-child { grid-area: index; }
+  .cart-barcode { grid-area: barcode; }
+  .cart-table .cart-name {
+    grid-area: name;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cart-remove { grid-area: remove; justify-self: end; }
+  .cart-quantity { grid-area: quantity; margin-top: 0.5rem; }
+  .cart-price { grid-area: price; color: var(--muted); }
+  .cart-sum { grid-area: sum; }
+  .cart-table .cart-unit { display: none; }
+  .mobile-price-unit { display: inline; }
+
+  .quantity input {
+    width: 3rem;
+  }
+}
+
+/* Register management uses the shared POS theme tokens. */
+.register { --primary: #CC101D; }
+.pos-dialog:has(.rm-panel) { width:min(1050px,calc(100% - 24px)); }
+.rm-filters { display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px; }
+.rm-filters label { flex:1;min-width:140px;font-size:.85em; }
+.rm-table { overflow:auto; }
+.rm-table table { width:100%;border-collapse:collapse;font-size:.9em; }
+.rm-table td,.rm-table th { text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap; }
+.rm-table td:last-child { text-align:right;font-variant-numeric:tabular-nums; }
+.rm-pagination { display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:16px; }
+.rm-summary { margin:12px 0; }
+.rm-summary > div { display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:10px 0; }
+.rm-summary dd { text-align:right;font-weight:600;font-variant-numeric:tabular-nums; }
+.rm-link { color:var(--primary);text-decoration:underline;cursor:pointer; }

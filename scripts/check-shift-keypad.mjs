@@ -1,0 +1,13 @@
+﻿import assert from 'node:assert/strict';
+import {keypadAmount} from '../src/lib/pos/shift-amounts.ts';
+let value='';
+for(const key of ['1','2','00','.','5','0'])value=keypadAmount(value,key,2);
+assert.equal(value,'1200.50');
+assert.equal(keypadAmount(value,'.',2),value);
+assert.equal(keypadAmount(value,'9',2),value);
+assert.equal(keypadAmount(value,'⌫',2),'1200.5');
+assert.equal(keypadAmount(value,'C',2),'');
+assert.equal(keypadAmount('','.',2),'0.');
+assert.equal(keypadAmount('1','.',0),'1');
+assert.equal(keypadAmount('123456789012','0',2),'123456789012');
+console.log('PASS shift keypad: selected amount edits, backspace, clear, decimals, double zero and precision bounds.');
